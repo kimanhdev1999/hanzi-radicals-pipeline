@@ -1,0 +1,49 @@
+{% extends "base.html" %}
+{% block title %}{{ episode.title }}{% endblock %}
+{% block content %}
+  <p><a href="/">&larr; Trang chủ</a></p>
+  <h1>{{ episode.title }}</h1>
+
+  <div class="card">
+    <h3>JSON tập ({{ episode.video_id }})</h3>
+    <textarea rows="20" readonly>{{ episode_json }}</textarea>
+  </div>
+
+  <div class="card">
+    <button id="validate-btn">Validate</button>
+    <button id="render-btn">Render video</button>
+    <pre id="status" class="muted"></pre>
+  </div>
+
+  {% if video_exists %}
+  <div class="card">
+    <h3>Video</h3>
+    <video width="270" controls src="/episodes/{{ episode.video_id }}/video.mp4"></video>
+    <p><a href="/episodes/{{ episode.video_id }}/video.mp4" download>Tải video</a></p>
+  </div>
+  {% endif %}
+
+  <script>
+    const videoId = {{ episode.video_id | tojson }};
+    const statusEl = document.getElementById('status');
+
+    document.getElementById('validate-btn').onclick = async () => {
+      statusEl.textContent = 'Đang kiểm tra...';
+      const res = await fetch(`/episodes/${videoId}/validate`, { method: 'POST' });
+      const data = await res.json();
+      statusEl.textContent = data.errors.length ? data.errors.join('\n') : 'OK, không có lỗi.';
+    };
+
+    document.getElementById('render-btn').onclick = async () => {
+      statusEl.textContent = 'Đang render video, có thể mất 1-2 phút...';
+      const res = await fetch(`/episodes/${videoId}/render`, { method: 'POST' });
+      const data = await res.json();
+      if (data.ok) {
+        statusEl.textContent = 'Render xong, đang tải lại trang...';
+        location.reload();
+      } else {
+        statusEl.textContent = (data.errors || []).join('\n');
+      }
+    };
+  </script>
+{% endblock %}

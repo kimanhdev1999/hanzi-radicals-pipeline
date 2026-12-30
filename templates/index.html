@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block title %}Hanzi Radicals Pipeline{% endblock %}
+{% block content %}
+  <h1>Hanzi Radicals Pipeline</h1>
+  <p class="muted">Sinh và render video dạy chữ Hán qua bộ thủ (60s, 5 chữ, 9:16).</p>
+
+  {% if error %}<div class="card error">{{ error }}</div>{% endif %}
+
+  <div class="card">
+    <form method="post" action="/generate">
+      <label>5 chữ Hán (ví dụ: 好明休森男)</label>
+      <input type="text" name="chars" placeholder="好明休森男" required>
+      <p class="muted">Chữ phải có sẵn trong data/hanzi_sample.json (bộ phân tách). Thêm chữ mới vào file đó trước khi dùng.</p>
+      <label>Anthropic API key (bỏ trống nếu đã set env ANTHROPIC_API_KEY)</label>
+      <input type="text" name="api_key" placeholder="sk-ant-...">
+      <br><br>
+      <button type="submit">Sinh tập mới</button>
+    </form>
+  </div>
+
+  <h2>Các tập đã tạo</h2>
+  {% if not episodes %}<p class="muted">Chưa có tập nào.</p>{% endif %}
+  <ul>
+    {% for ep in episodes %}
+      <li>
+        <a href="/episodes/{{ ep.video_id }}">{{ ep.title }}</a> — {{ ep.chars }}
+        {% if ep.has_video %}✅ đã render{% endif %}
+      </li>
+    {% endfor %}
+  </ul>
+{% endblock %}

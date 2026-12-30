@@ -1,0 +1,8 @@
+{
+  "_comment": "Sample subset mirroring Make Me a Hanzi decomposition format. Replace/extend this file with the full dictionary.txt converted to JSON from https://github.com/skishore/makemeahanzi for production use.",
+  "好": { "components": ["女", "子"], "pinyin": "hǎo" },
+  "明": { "components": ["日", "月"], "pinyin": "míng" },
+  "休": { "components": ["亻", "木"], "pinyin": "xiū" },
+  "森": { "components": ["木", "木", "木"], "pinyin": "sēn" },
+  "男": { "components": ["田", "力"], "pinyin": "nán" }
+}
